@@ -1,15 +1,19 @@
-/* `safe` keeps the top reachable when the form is taller than the column. */
-.centered {
-  justify-content: safe center;
+.frame {
+  height: 100%;
 }
 
-.aside {
-  position: relative;
-  border-left: 1px solid var(--gray-a6);
-  background-color: var(--color-panel-solid);
-  background-image:
-    linear-gradient(var(--gray-a3) 1px, transparent 1px),
-    linear-gradient(90deg, var(--gray-a3) 1px, transparent 1px);
-  background-size: var(--space-6) var(--space-6);
-  background-position: -1px -1px;
+.stageSlot {
+  min-height: 0;
+}
+
+/* `safe` keeps the top reachable when the form is taller than the column. */
+.form {
+  justify-content: safe center;
+  background: var(--color-background);
+}
+
+@media (min-width: 1024px) {
+  .stageSlot {
+    height: 100%;
+  }
 }

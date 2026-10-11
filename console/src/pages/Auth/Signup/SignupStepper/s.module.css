@@ -1,4 +1,5 @@
 .steps {
+  width: 100%;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -6,39 +7,30 @@
 
 .step {
   min-width: 0;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-3);
+  background: var(--gray-a3);
 }
 
-.bar {
-  height: 2px;
-  overflow: hidden;
-  border-radius: var(--radius-thumb);
-  background: var(--gray-a5);
-}
-
-.fill {
-  height: 100%;
-  background: var(--accent-9);
-  transform: scaleX(0);
-  transform-origin: left center;
-}
-
-.num {
-  font-family: var(--code-font-family);
-  font-size: var(--font-size-1);
+.mark {
   font-variant-numeric: tabular-nums;
-  color: var(--gray-10);
+  font-weight: var(--font-weight-bold);
+  color: var(--gray-9);
 }
 
-.label {
-  color: var(--gray-11);
+.step[data-state="active"] {
+  background: var(--accent-9);
+  color: var(--accent-contrast);
 }
 
-.step[data-state="active"] .num,
-.step[data-state="done"] .num {
+.step[data-state="active"] .mark {
+  color: var(--accent-contrast);
+}
+
+.step[data-state="done"] {
+  background: var(--accent-a3);
+}
+
+.step[data-state="done"] .mark {
   color: var(--accent-11);
-}
-
-.step[data-state="active"] .label,
-.step[data-state="done"] .label {
-  color: var(--gray-12);
 }

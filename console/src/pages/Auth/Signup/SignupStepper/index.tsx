@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
-import { Box, Flex, Grid, Section, Text } from "@radix-ui/themes";
+import { Flex, Text } from "@radix-ui/themes";
 import gsap from "gsap";
 
 import { ProgressStepStateEnum } from "@/enums";
@@ -16,55 +16,37 @@ export type SignupStep = {
   state: ProgressStepStateEnum;
 };
 
-const FILL: Record<ProgressStepStateEnum, number> = {
-  [ProgressStepStateEnum.DONE]: 1,
-  [ProgressStepStateEnum.ACTIVE]: 0.35,
-  [ProgressStepStateEnum.PENDING]: 0,
-};
-
-/** Horizontal signup stepper; each bar fills as the form completes its step. */
+/** Inline step chips. The active chip is filled; completed chips keep the accent mark. */
 export default function SignupStepper({ steps, ariaLabel }: { steps: SignupStep[]; ariaLabel: string }) {
   const rootRef = useRef<HTMLOListElement>(null);
-  const signature = steps.map((step) => step.state).join("|");
 
   useGSAP(
     () => {
-      const duration = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 0.5;
-      gsap.utils.toArray<HTMLElement>(".js-step-fill").forEach((node, index) => {
-        gsap.to(node, { scaleX: FILL[steps[index].state], duration, ease: "power3.out" });
+      const media = gsap.matchMedia();
+      media.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.from(".js-step", { autoAlpha: 0, y: 8, duration: 0.35, stagger: 0.07, ease: "power2.out", clearProps: "opacity,visibility,transform" });
       });
+      return () => media.revert();
     },
-    { scope: rootRef, dependencies: [signature], revertOnUpdate: false },
+    { scope: rootRef },
   );
 
   return (
-    <Grid asChild columns="3" gap="3" width="100%">
+    <Flex asChild align="stretch" gap="2" width="100%">
       <ol ref={rootRef} aria-label={ariaLabel} className={styles.steps}>
         {steps.map((step) => (
-          <li key={step.n} data-state={step.state} aria-current={step.state === ProgressStepStateEnum.ACTIVE ? "step" : undefined} className={styles.step}>
-            <Box className={styles.bar}>
-              <Box className={`${styles.fill} js-step-fill`} />
-            </Box>
-            <Section size="1" pt="2" pb="0">
-              <Flex direction="column" gap="0" minWidth="0">
-                <Flex align="baseline" gap="2" minWidth="0">
-                  <Text as="span" className={styles.num}>
-                    {step.n}
-                  </Text>
-                  <Text as="span" size="2" weight="bold" truncate className={styles.label}>
-                    {step.label}
-                  </Text>
-                </Flex>
-                {step.hint ? (
-                  <Text as="span" size="1" color="gray" truncate>
-                    {step.hint}
-                  </Text>
-                ) : null}
-              </Flex>
-            </Section>
-          </li>
+          <Flex key={step.n} asChild align="center" gap="2" flexGrow="1" minWidth="0">
+            <li data-state={step.state} aria-current={step.state === ProgressStepStateEnum.ACTIVE ? "step" : undefined} className={`${styles.step} js-step`}>
+              <Text as="span" className={styles.mark}>
+                {step.n}
+              </Text>
+              <Text as="span" size="2" weight="medium" truncate>
+                {step.label}
+              </Text>
+            </li>
+          </Flex>
         ))}
       </ol>
-    </Grid>
+    </Flex>
   );
 }

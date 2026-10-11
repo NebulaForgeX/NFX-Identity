@@ -13,7 +13,7 @@ import { LoginEmailController, LoginPasswordController, LoginPhoneController, Lo
 import { ROUTES } from "@/navigations";
 import AuthChrome from "@/pages/Auth/shared/AuthChrome";
 import AuthSplit from "@/pages/Auth/shared/AuthSplit";
-import IdentityGraphPanel from "@/pages/Auth/shared/IdentityGraphPanel";
+import AccountRoster from "@/pages/Auth/shared/AccountRoster";
 import { safeOr } from "@/utils";
 
 import styles from "./s.module.css";
@@ -59,7 +59,7 @@ export default function LoginPage() {
 
   return (
     <AuthChrome>
-      <AuthSplit aside={<IdentityGraphPanel kicker={t("brand.access", { name: APP_NAME })} title={t("brand.title")} footnote={t("heroFooter")} />}>
+      <AuthSplit aside={<AccountRoster kicker={t("brand.access", { name: APP_NAME })} title={t("brand.title")} footnote={t("heroFooter")} />}>
         <Flex direction="column" gap="6" width="100%">
           <Flex direction="column" gap="2" className="js-auth-item">
             <Text as="span" className={styles.kicker}>

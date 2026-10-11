@@ -21,7 +21,7 @@ import { useSignupProgress } from "@/hooks";
 import { ROUTES } from "@/navigations";
 import AuthChrome from "@/pages/Auth/shared/AuthChrome";
 import AuthSplit from "@/pages/Auth/shared/AuthSplit";
-import IdentityGraphPanel from "@/pages/Auth/shared/IdentityGraphPanel";
+import AccountRoster from "@/pages/Auth/shared/AccountRoster";
 
 import SignupStepper from "./SignupStepper";
 import styles from "./s.module.css";
@@ -56,7 +56,7 @@ export default function SignupPage() {
 
   return (
     <AuthChrome>
-      <AuthSplit aside={<IdentityGraphPanel kicker={t("brand.access", { name: APP_NAME })} title={t("brand.title")} footnote={t("issuanceHint")} />}>
+      <AuthSplit aside={<AccountRoster kicker={t("brand.access", { name: APP_NAME })} title={t("brand.title")} footnote={t("issuanceHint")} />}>
         <Flex direction="column" gap="6" width="100%">
           <Flex direction="column" gap="2" className="js-auth-item">
             <Text as="span" className={styles.kicker}>

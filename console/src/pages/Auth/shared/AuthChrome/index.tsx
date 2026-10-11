@@ -34,9 +34,9 @@ export default function AuthChrome({ children }: { children: ReactNode }) {
             </Flex>
           </Container>
         </Section>
-        <Box position="relative" overflow="auto" className={styles.body}>
+        <Flex direction="column" position="relative" flexGrow="1" minHeight="0" overflow="auto">
           {children}
-        </Box>
+        </Flex>
       </Flex>
     </Box>
   );
