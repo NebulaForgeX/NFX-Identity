@@ -1,6 +1,5 @@
 import type { ReactNode, Ref } from "react";
 
-import { useEffect, useState } from "react";
 import { Flex } from "@radix-ui/themes";
 import { normalizeVerificationCode } from "nfx-ui/utils";
 import { unstable_OneTimePasswordField as OneTimePasswordField } from "radix-ui";
@@ -37,24 +36,14 @@ export function VerificationCodeOtp({
   showError = false,
   trailing,
 }: VerificationCodeOtpProps) {
-  const normalizedProp = normalizeVerificationCode(value, slotCount);
-  const [code, setCode] = useState(normalizedProp);
-
-  useEffect(() => {
-    setCode((prev) => {
-      const next = normalizeVerificationCode(value, slotCount);
-      return next === prev ? prev : next;
-    });
-  }, [value, slotCount]);
+  const code = normalizeVerificationCode(value, slotCount);
 
   const handleValueChange = (next: string) => {
-    const normalized = normalizeVerificationCode(next, slotCount);
-    setCode(normalized);
-    onChange(normalized);
+    onChange(normalizeVerificationCode(next, slotCount));
   };
 
   return (
-    <OneTimePasswordField.Root value={code} onValueChange={handleValueChange} validationType="alphanumeric" disabled={disabled} name={name}>
+    <OneTimePasswordField.Root className={styles.root} value={code} onValueChange={handleValueChange} validationType="alphanumeric" disabled={disabled} name={name}>
       <Flex
         gap="2"
         width="100%"

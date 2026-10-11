@@ -34,7 +34,7 @@ const LoginPasswordController = () => {
             <TextField.Slot side="right">
               <IconButton
                 type="button"
-                variant="ghost"
+                variant="surface"
                 size="1"
                 color="gray"
                 aria-label={visible ? t("form.hidePassword") : t("form.showPassword")}

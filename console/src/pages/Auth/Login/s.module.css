@@ -1,17 +1,25 @@
-.index {
-  font-variant-numeric: tabular-nums;
+.kicker {
+  font-family: var(--code-font-family);
+  font-size: var(--font-size-1);
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--accent-9);
+  color: var(--accent-11);
 }
 
 .title {
   font-family: var(--heading-font-family), sans-serif;
-  line-height: 1.05;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
 }
 
 .lede {
   max-width: 38ch;
-  color: var(--gray-11);
+  line-height: var(--line-height-2);
+}
+
+.channel {
+  width: 100%;
 }
 
 .submit {
@@ -19,5 +27,5 @@
 }
 
 .foot {
-  border-top: 1px solid var(--gray-6);
+  border-top: 1px solid var(--gray-a5);
 }
