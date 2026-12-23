@@ -1,4 +1,5 @@
-import { AnimatedIcon, ArrowNarrowRightIcon } from "nfx-ui/icons";
+import { AppIcon } from "@/components";
+import { ArrowNarrowRightIcon } from "pulsoicon-react";
 import { useState } from "react";
 import { Button, Flex, Heading, Link, SegmentedControl, Section, Text } from "@radix-ui/themes";
 import { APP_NAME } from "nfx-ui/config";
@@ -52,7 +53,7 @@ export default function LoginPage() {
       <LoginRememberController />
       <Button type="submit" size="3" loading={pending} className={styles.submit}>
         {t("form.submit")}
-        <AnimatedIcon icon={ArrowNarrowRightIcon} size={16} />
+        <AppIcon icon={ArrowNarrowRightIcon} size={16} />
       </Button>
     </>
   );

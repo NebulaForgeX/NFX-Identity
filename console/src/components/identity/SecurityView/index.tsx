@@ -2,12 +2,12 @@ import { useState } from "react";
 import { Box, Button, Flex, Grid, Text, TextField } from "@radix-ui/themes";
 import { LanguageEnum } from "nfx-ui/enums";
 import { useChangePassword, useListEmails, useSendChangePasswordVerificationCode } from "nfx-ui/hooks";
-import { AnimatedIcon, CheckedIcon, ShieldCheck } from "nfx-ui/icons";
+import { CheckedIcon, ShieldCheck } from "pulsoicon-react";
 import { usePreferenceStore } from "nfx-ui/stores";
 import { isVerificationCodeComplete, normalizeVerificationCode } from "nfx-ui/utils";
 import { useTranslation } from "react-i18next";
 
-import { PageHeader } from "@/components";
+import { AppIcon, PageHeader } from "@/components";
 import { PageFrame } from "@/layouts";
 import { safeArray } from "@/utils";
 
@@ -19,7 +19,7 @@ function Step({ done, label }: { done: boolean; label: string }) {
     <Flex align="center" gap="3">
       <Box className={styles.step} data-done={done ? "true" : "false"}>
         <Flex align="center" justify="center" width="100%" height="100%">
-          {done ? <AnimatedIcon icon={CheckedIcon} size={12} /> : null}
+          {done ? <AppIcon icon={CheckedIcon} size={12} /> : null}
         </Flex>
       </Box>
       <Text size="2" color={done ? undefined : "gray"}>

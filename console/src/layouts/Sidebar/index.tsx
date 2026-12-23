@@ -2,7 +2,8 @@ import type { ReactNode } from "react";
 
 import { useEffect, useRef, useState } from "react";
 import { Avatar, Box, Button, Container, Flex, IconButton, Section, Text } from "@radix-ui/themes";
-import { AnimatedIcon, type AnimatedIconComponent, ArrowNarrowLeftIcon, ArrowNarrowUpIcon, CameraIcon, DownChevron, GearIcon, LayersIcon, LayoutDashboardIcon, LogoutIcon, PassportIcon, PenIcon, RightChevron, ShieldCheck, UnorderedListIcon, UserIcon } from "nfx-ui/icons";
+import { AppIcon } from "@/components";
+import { ArrowNarrowLeftIcon, ArrowNarrowUpIcon, CameraIcon, DownChevron, GearIcon, LayersIcon, LayoutDashboardIcon, LogOutIcon, PassportIcon, PenIcon, RightChevron, ShieldCheck, UnorderedListIcon, UserIcon, type PulsoIcon } from "pulsoicon-react";
 import { ProfileKindEnum } from "nfx-ui/enums";
 import { useCurrentProfile } from "nfx-ui/hooks";
 import { useTranslation } from "react-i18next";
@@ -27,7 +28,7 @@ function MenuLabel({ children, active = false }: { children: ReactNode; active?:
   );
 }
 
-function SectionTitle({ label, icon, collapsed }: { label: string; icon: AnimatedIconComponent; collapsed: boolean }) {
+function SectionTitle({ label, icon, collapsed }: { label: string; icon: PulsoIcon; collapsed: boolean }) {
   if (collapsed) {
     return <Section size="1" mt="3" pt="3" pb="0" className={styles.sectionRule} />;
   }
@@ -37,7 +38,7 @@ function SectionTitle({ label, icon, collapsed }: { label: string; icon: Animate
         <Text as="span" size="2" weight="bold" className={styles.sectionLabel}>
           {label}
         </Text>
-        <AnimatedIcon icon={icon} size={16} className={styles.sectionTitleIcon} />
+        <AppIcon icon={icon} size={16} className={styles.sectionTitleIcon} />
       </Flex>
     </Section>
   );
@@ -56,8 +57,8 @@ function OverviewSection({ broken, onMobileClose, paths }: SectionProps) {
   const active = location.pathname === paths.desk || location.pathname.startsWith(`${paths.desk}/`);
 
   return (
-    <Menu renderExpandIcon={({ open }) => <AnimatedIcon icon={open ? ArrowNarrowUpIcon : DownChevron} size={14} />} closeOnClick>
-      <MenuItem component={<Link to={paths.desk} />} icon={<AnimatedIcon icon={LayoutDashboardIcon} size={18} />} active={active} onClick={() => broken && onMobileClose()}>
+    <Menu renderExpandIcon={({ open }) => <AppIcon icon={open ? ArrowNarrowUpIcon : DownChevron} size={14} />} closeOnClick>
+      <MenuItem component={<Link to={paths.desk} />} icon={<AppIcon icon={LayoutDashboardIcon} size={18} />} active={active} onClick={() => broken && onMobileClose()}>
         <MenuLabel active={active}>{t("sidebar.desk")}</MenuLabel>
       </MenuItem>
     </Menu>
@@ -75,25 +76,25 @@ function MainMenuSection({ collapsed, broken, onMobileClose, paths }: SectionPro
     {
       key: "profileOverview",
       to: paths.overview,
-      icon: <AnimatedIcon icon={UserIcon} size={16} />,
+      icon: <AppIcon icon={UserIcon} size={16} />,
       label: t("sidebar.profileOverview"),
     },
     {
       key: "profileEdit",
       to: paths.edit,
-      icon: <AnimatedIcon icon={PenIcon} size={16} />,
+      icon: <AppIcon icon={PenIcon} size={16} />,
       label: t("sidebar.profileEdit"),
     },
     {
       key: "profileIdentities",
       to: paths.identity,
-      icon: <AnimatedIcon icon={PassportIcon} size={16} />,
+      icon: <AppIcon icon={PassportIcon} size={16} />,
       label: t("sidebar.profileIdentities"),
     },
     {
       key: "profileSecurity",
       to: paths.security,
-      icon: <AnimatedIcon icon={ShieldCheck} size={16} />,
+      icon: <AppIcon icon={ShieldCheck} size={16} />,
       label: t("sidebar.profileSecurity"),
     },
   ];
@@ -101,20 +102,20 @@ function MainMenuSection({ collapsed, broken, onMobileClose, paths }: SectionPro
   const isProfileChildActive = profileSubItems.some((item) => isActive(item.to));
 
   return (
-    <Menu renderExpandIcon={({ open }) => <AnimatedIcon icon={open ? ArrowNarrowUpIcon : DownChevron} size={14} />} closeOnClick>
+    <Menu renderExpandIcon={({ open }) => <AppIcon icon={open ? ArrowNarrowUpIcon : DownChevron} size={14} />} closeOnClick>
       <SectionTitle label={t("sidebar.mainMenu")} icon={LayersIcon} collapsed={collapsed} />
-      <SubMenu label={t("sidebar.profile")} icon={<AnimatedIcon icon={UserIcon} size={18} />} open={profileOpen} onOpenChange={setProfileOpen} active={isProfileChildActive}>
+      <SubMenu label={t("sidebar.profile")} icon={<AppIcon icon={UserIcon} size={18} />} open={profileOpen} onOpenChange={setProfileOpen} active={isProfileChildActive}>
         {profileSubItems.map((item) => (
           <MenuItem key={item.key} component={<Link to={item.to} />} icon={item.icon} active={isActive(item.to)} onClick={() => broken && onMobileClose()}>
             <MenuLabel active={isActive(item.to)}>{item.label}</MenuLabel>
           </MenuItem>
         ))}
       </SubMenu>
-      <MenuItem component={<Link to={paths.assets} />} icon={<AnimatedIcon icon={CameraIcon} size={18} />} active={isActive(paths.assets)} onClick={() => broken && onMobileClose()}>
+      <MenuItem component={<Link to={paths.assets} />} icon={<AppIcon icon={CameraIcon} size={18} />} active={isActive(paths.assets)} onClick={() => broken && onMobileClose()}>
         <MenuLabel active={isActive(paths.assets)}>{t("sidebar.assets")}</MenuLabel>
       </MenuItem>
       {paths.directory ? (
-        <MenuItem component={<Link to={paths.directory} />} icon={<AnimatedIcon icon={ShieldCheck} size={18} />} active={isActive(paths.directory)} onClick={() => broken && onMobileClose()}>
+        <MenuItem component={<Link to={paths.directory} />} icon={<AppIcon icon={ShieldCheck} size={18} />} active={isActive(paths.directory)} onClick={() => broken && onMobileClose()}>
           <MenuLabel active={isActive(paths.directory)}>{t("sidebar.directory")}</MenuLabel>
         </MenuItem>
       ) : null}
@@ -128,11 +129,11 @@ function SettingsSection({ collapsed, broken, onMobileClose, paths }: SectionPro
   const isActive = (to: string) => location.pathname === to || location.pathname.startsWith(`${to}/`);
 
   return (
-    <Menu renderExpandIcon={({ open }) => <AnimatedIcon icon={open ? ArrowNarrowUpIcon : DownChevron} size={14} />} closeOnClick>
+    <Menu renderExpandIcon={({ open }) => <AppIcon icon={open ? ArrowNarrowUpIcon : DownChevron} size={14} />} closeOnClick>
       <SectionTitle label={t("sidebar.settings")} icon={GearIcon} collapsed={collapsed} />
       <MenuItem
         component={<Link to={paths.settings} />}
-        icon={<AnimatedIcon icon={GearIcon} size={18} />}
+        icon={<AppIcon icon={GearIcon} size={18} />}
         active={isActive(paths.settings)}
         onClick={() => broken && onMobileClose()}
       >
@@ -247,7 +248,7 @@ function Sidebar() {
                       aria-expanded={!collapsed}
                       onClick={() => (broken ? setToggled(false) : setCollapsed((value) => !value))}
                     >
-                      <AnimatedIcon icon={collapsed ? RightChevron : ArrowNarrowLeftIcon} size={14} />
+                      <AppIcon icon={collapsed ? RightChevron : ArrowNarrowLeftIcon} size={14} />
                     </IconButton>
                   </Box>
                 </Container>
@@ -274,7 +275,7 @@ function Sidebar() {
                     title={collapsed ? t("sidebar.logout") : undefined}
                   >
                     <Flex align="center" justify={collapsed ? "center" : "start"} gap="3" width="100%">
-                      <AnimatedIcon icon={LogoutIcon} size={18} />
+                      <AppIcon icon={LogOutIcon} size={18} />
                       {!collapsed && t("sidebar.logout")}
                     </Flex>
                   </Button>
@@ -288,7 +289,7 @@ function Sidebar() {
       <Flex className={styles.content} direction="column" flexGrow="1" minWidth="0" minHeight="0" height="100%" position="relative" inert={broken && toggled ? true : undefined}>
         {broken ? (
           <IconButton variant="surface" color="gray" size="3" className={styles.mobileToggle} onClick={() => setToggled(true)} aria-label={t("sidebar.openMenu")}>
-            <AnimatedIcon icon={UnorderedListIcon} size={18} />
+            <AppIcon icon={UnorderedListIcon} size={18} />
           </IconButton>
         ) : null}
         <UserTopBar />

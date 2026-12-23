@@ -1,10 +1,10 @@
 import { Box, Container, Flex, Section, Text } from "@radix-ui/themes";
-import { AnimatedIcon, RightChevron } from "nfx-ui/icons";
+import { RightChevron } from "pulsoicon-react";
 import { useCurrentProfile } from "nfx-ui/hooks";
 import { useTranslation } from "react-i18next";
 import { useLocation } from "react-router";
 
-import { PreferencesPopover } from "@/components";
+import { AppIcon, PreferencesPopover } from "@/components";
 import { scopePaths } from "@/navigations";
 
 import styles from "./s.module.css";
@@ -40,7 +40,7 @@ export default function UserTopBar() {
               <nav aria-label={t("header.breadcrumb")}>
                 {crumbs.map((crumb, index) => (
                   <Flex key={crumb} align="center" gap="2" minWidth="0">
-                    {index > 0 ? <AnimatedIcon icon={RightChevron} size={12} className={styles.divider} /> : null}
+                    {index > 0 ? <AppIcon icon={RightChevron} size={12} className={styles.divider} /> : null}
                     <Text size="2" weight={index === crumbs.length - 1 ? "medium" : "regular"} color={index === crumbs.length - 1 ? undefined : "gray"} truncate>
                       {crumb}
                     </Text>

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { CameraIcon, LinkIcon, MailFilledIcon, TelephoneIcon, UserIcon } from "nfx-ui/icons";
+import { CameraIcon, LinkIcon, MailFilledIcon, TelephoneIcon, UserIcon } from "pulsoicon-react";
 import { Badge, Box, Button, Flex, Grid, Section, Text } from "@radix-ui/themes";
 import { useCurrentProfile } from "nfx-ui/hooks";
 import { useTranslation } from "react-i18next";

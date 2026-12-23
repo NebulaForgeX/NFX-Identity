@@ -1,9 +1,7 @@
-import { PenIcon } from "nfx-ui/icons";
-import { Upload } from "lucide-react";
+import { CalendarIcon, PenIcon, Upload } from "pulsoicon-react";
 import type { ReactNode } from "react";
 
 import { useEffect, useRef, useState } from "react";
-import { CalendarIcon } from "@radix-ui/react-icons";
 import { Avatar, Badge, Button, Flex, Grid, IconButton, Select, Text, TextArea, TextField } from "@radix-ui/themes";
 import { LanguageEnum } from "nfx-ui/enums";
 import { systemEventEmitter } from "nfx-ui/events";
@@ -21,7 +19,7 @@ import type { Profile } from "nfx-ui/types";
 import { Controller } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
-import { ActionBar, EmptyState, LucideIcon, PageHeader, Surface } from "@/components";
+import { ActionBar, EmptyState, AppIcon, PageHeader, Surface } from "@/components";
 import { showDateTimePickerModal } from "@/stores/modal";
 import { PageFrame } from "@/layouts";
 import { buildImageUrl, buildProfilePatch, compressImage, getApiErrorMessage, getCommandMessage, isEmptyPatch, minioUploadMessage, putToPresignedUrl, resolveAccountInitial, safeNullable } from "@/utils";
@@ -89,7 +87,7 @@ function BirthdayField({ value, onChange, onBlur }: { value: string; onChange: (
             openPicker();
           }}
         >
-          <CalendarIcon width="14" height="14" />
+          <CalendarIcon size={14} />
         </IconButton>
       </TextField.Slot>
     </TextField.Root>
@@ -166,7 +164,7 @@ function AvatarSection({ profile, accountId }: { profile: Profile.Response.Profi
         </Surface>
         <Flex gap="2" wrap="wrap">
           <Button size="2" variant="outline" disabled={busy} onClick={() => fileRef.current?.click()}>
-            <LucideIcon icon={Upload} size={14} />
+            <AppIcon icon={Upload} size={14} />
             {busy ? t("avatar.uploading") : t("avatar.choose")}
           </Button>
           <Button size="2" disabled={!pendingImageId || busy} onClick={() => void handleConfirm()}>

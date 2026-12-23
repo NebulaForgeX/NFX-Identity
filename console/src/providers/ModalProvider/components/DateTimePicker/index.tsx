@@ -1,16 +1,15 @@
 import type { ReactDatePickerCustomHeaderProps } from "react-datepicker";
 
 import { useEffect, useMemo, useState } from "react";
-import { CheckIcon, Cross2Icon } from "@radix-ui/react-icons";
+import { CalendarDays, CheckIcon, XIcon } from "pulsoicon-react";
 import { Button, Container, Dialog, Flex, Grid, IconButton, Section, Select, Text } from "@radix-ui/themes";
 import { format } from "date-fns";
 import { enUS, fr, zhCN } from "date-fns/locale";
-import { CalendarDays } from "lucide-react";
 import { LanguageEnum } from "nfx-ui/enums";
 import DatePicker, { registerLocale } from "react-datepicker";
 import { useTranslation } from "react-i18next";
 
-import LucideIcon from "@/components/LucideIcon";
+import AppIcon from "@/components/AppIcon";
 import ModalStore, { hideModal, useModalStore } from "@/stores/modal";
 
 import "react-datepicker/dist/react-datepicker.css";
@@ -177,7 +176,7 @@ const DateTimePicker = () => {
               <Flex justify="between" align="start" gap="3">
                 <Flex align="center" gap="3" minWidth="0">
                   <Flex align="center" justify="center" className={styles.headerMark}>
-                    <LucideIcon icon={CalendarDays} size={22} />
+                    <AppIcon icon={CalendarDays} size={22} />
                   </Flex>
                   <Flex direction="column" minWidth="0">
                     <Dialog.Title as="h2" size="2" weight="medium">
@@ -191,7 +190,7 @@ const DateTimePicker = () => {
                   </Flex>
                 </Flex>
                 <IconButton type="button" variant="ghost" size="2" aria-label={t("datePicker.cancel")} onClick={handleCancel}>
-                  <Cross2Icon width="15" height="15" />
+                  <XIcon size={15} />
                 </IconButton>
               </Flex>
 
@@ -199,7 +198,7 @@ const DateTimePicker = () => {
                 <Container size="4" width="100%" px="3">
                   <Flex align="center" gap="2">
                     <Flex align="center" justify="center" className={styles.summaryMark}>
-                      <LucideIcon icon={CalendarDays} size={18} />
+                      <AppIcon icon={CalendarDays} size={18} />
                     </Flex>
                     <Flex direction="column" minWidth="0">
                       <Text as="span" size="1" weight="medium" color="gray">
@@ -246,14 +245,14 @@ const DateTimePicker = () => {
 
                 <Flex direction="column" gap="3">
                   <Button type="button" variant="outline" size="2" onClick={handleToday}>
-                    <LucideIcon icon={CalendarDays} size={16} />
+                    <AppIcon icon={CalendarDays} size={16} />
                     {t("datePicker.today")}
                   </Button>
                   <Section size="1" py="3" className={styles.note}>
                     <Container size="4" width="100%" px="3">
                       <Flex align="start" gap="2">
                         <Text color="gray">
-                          <LucideIcon icon={CalendarDays} size={18} />
+                          <AppIcon icon={CalendarDays} size={18} />
                         </Text>
                         <Text as="p" size="2" color="gray">
                           {t("datePicker.note")}
@@ -276,7 +275,7 @@ const DateTimePicker = () => {
                   {t("datePicker.cancel")}
                 </Button>
                 <Button type="button" onClick={handleConfirm} disabled={!selected}>
-                  <CheckIcon />
+                  <CheckIcon size={15} />
                   {t("datePicker.confirm")}
                 </Button>
               </Flex>

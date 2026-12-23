@@ -1,4 +1,4 @@
-import { AnimatedIcon, MagnifierIcon, ShieldCheck, UsersIcon } from "nfx-ui/icons";
+import { MagnifierIcon, ShieldCheck, UsersIcon } from "pulsoicon-react";
 import { useState } from "react";
 import { Badge, Box, Button, Callout, Flex, Grid, Select, Table, Text, TextField } from "@radix-ui/themes";
 import { AuthAuthorityRoleEnum, UI_ASSIGNABLE_AUTH_AUTHORITY_ROLES } from "nfx-ui/enums";
@@ -6,7 +6,7 @@ import { useCurrentProfile, useGetPublicProfileCard, useListOwnerAuthorityProfil
 import type { Profile } from "nfx-ui/types";
 import { useTranslation } from "react-i18next";
 
-import { EmptyState, PageHeader } from "@/components";
+import { AppIcon, EmptyState, PageHeader } from "@/components";
 import { routerEventEmitter } from "@/events/router";
 import { PageFrame } from "@/layouts";
 import { scopePaths } from "@/navigations";
@@ -34,7 +34,7 @@ export default function DirectoryView() {
       <Box className={styles.search} data-reveal="">
         <TextField.Root size="3" placeholder={t("search")} value={query} onChange={(e) => setQuery(e.target.value)}>
           <TextField.Slot>
-            <AnimatedIcon icon={MagnifierIcon} size={16} />
+            <AppIcon icon={MagnifierIcon} size={16} />
           </TextField.Slot>
         </TextField.Root>
       </Box>

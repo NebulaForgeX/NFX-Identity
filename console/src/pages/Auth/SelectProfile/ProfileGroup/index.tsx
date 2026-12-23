@@ -1,6 +1,7 @@
 import type { Profile } from "nfx-ui/types";
 
-import { AnimatedIcon, RightChevron, ShieldCheck, UsersIcon } from "nfx-ui/icons";
+import { AppIcon } from "@/components";
+import { RightChevron, ShieldCheck, UsersIcon } from "pulsoicon-react";
 import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import { Avatar, Badge, Card, Container, Flex, Section, Skeleton, Spinner, Text } from "@radix-ui/themes";
@@ -86,7 +87,7 @@ export default function ProfileGroup({ kind, items, loading, pendingProfileId, o
                   ))}
                 </Flex>
               </Flex>
-              {pending ? <Spinner size="2" /> : <AnimatedIcon icon={RightChevron} size={16} />}
+              {pending ? <Spinner size="2" /> : <AppIcon icon={RightChevron} size={16} />}
             </Flex>
           </button>
         </Card>
@@ -98,7 +99,7 @@ export default function ProfileGroup({ kind, items, loading, pendingProfileId, o
     <Flex ref={rootRef} direction="column" gap="2">
       <Flex align="center" justify="between" gap="3">
         <Flex align="center" gap="2">
-          <AnimatedIcon icon={isAuthority ? ShieldCheck : UsersIcon} size={14} />
+          <AppIcon icon={isAuthority ? ShieldCheck : UsersIcon} size={14} />
           <Text as="span" className={styles.kind}>
             {t(`kind.${kind}`)}
           </Text>

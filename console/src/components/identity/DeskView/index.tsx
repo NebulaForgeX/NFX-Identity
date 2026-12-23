@@ -1,13 +1,12 @@
-import type { AnimatedIconComponent } from "nfx-ui/icons";
+import { ArrowNarrowRightIcon, BellFilledIcon, CameraIcon, CheckedIcon, CopyIcon, GearIcon, LayoutDashboardIcon, PassportIcon, PenIcon, ShieldCheck, type PulsoIcon } from "pulsoicon-react";
 
 import { useState } from "react";
 import { Badge, Box, Button, Flex, Grid, Heading, IconButton, Text, Tooltip } from "@radix-ui/themes";
-import { AnimatedIcon, ArrowNarrowRightIcon, CameraIcon, CheckedIcon, CopyIcon, FilledBellIcon, GearIcon, LayoutDashboardIcon, PassportIcon, PenIcon, ShieldCheck } from "nfx-ui/icons";
 import { useCurrentProfile } from "nfx-ui/hooks";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 
-import { PageHeader, Surface } from "@/components";
+import { AppIcon, PageHeader, Surface } from "@/components";
 import { routerEventEmitter } from "@/events/router";
 import { PageFrame } from "@/layouts";
 import type { ScopePaths } from "@/navigations";
@@ -37,20 +36,20 @@ function CopyValue({ value, copyLabel, copiedLabel }: { value: string; copyLabel
             })
           }
         >
-          <AnimatedIcon icon={copied ? CheckedIcon : CopyIcon} size={14} />
+          <AppIcon icon={copied ? CheckedIcon : CopyIcon} size={14} />
         </IconButton>
       </Tooltip>
     </Flex>
   );
 }
 
-function QuickTile({ to, icon, title, hint }: { to: string; icon: AnimatedIconComponent; title: string; hint: string }) {
+function QuickTile({ to, icon, title, hint }: { to: string; icon: PulsoIcon; title: string; hint: string }) {
   return (
     <Surface interactive py="4" px="4" className={styles.tile}>
       <Flex align="center" gap="3">
         <Box className={styles.tileMark}>
           <Flex align="center" justify="center" width="100%" height="100%">
-            <AnimatedIcon icon={icon} size={18} />
+            <AppIcon icon={icon} size={18} />
           </Flex>
         </Box>
         <Flex direction="column" gap="1" minWidth="0" flexGrow="1">
@@ -63,7 +62,7 @@ function QuickTile({ to, icon, title, hint }: { to: string; icon: AnimatedIconCo
             {hint}
           </Text>
         </Flex>
-        <AnimatedIcon icon={ArrowNarrowRightIcon} size={16} className={styles.tileArrow} />
+        <AppIcon icon={ArrowNarrowRightIcon} size={16} className={styles.tileArrow} />
       </Flex>
     </Surface>
   );
@@ -172,7 +171,7 @@ export default function DeskView({ paths }: { paths: ScopePaths }) {
               <Surface tone="inset" py="3" px="4">
                 <Flex align="center" justify="between" gap="3">
                   <Flex align="center" gap="3" minWidth="0">
-                    <AnimatedIcon icon={loginNotification ? FilledBellIcon : ShieldCheck} size={18} className={styles.securityIcon} />
+                    <AppIcon icon={loginNotification ? BellFilledIcon : ShieldCheck} size={18} className={styles.securityIcon} />
                     <Text size="2">{t("session.loginNotification")}</Text>
                   </Flex>
                   <Badge size="1" variant="surface" color={loginNotification ? "green" : "gray"}>

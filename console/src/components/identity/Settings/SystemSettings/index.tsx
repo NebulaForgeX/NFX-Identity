@@ -1,10 +1,10 @@
-import { Bell, Save } from "lucide-react";
+import { Bell, Save } from "pulsoicon-react";
 import { useState } from "react";
 import { Box, Button, Flex, Switch, Text } from "@radix-ui/themes";
 import { useCurrentProfile, useUpdateProfileSettings } from "nfx-ui/hooks";
 import { useTranslation } from "react-i18next";
 
-import { LucideIcon, Surface } from "@/components";
+import { AppIcon, Surface } from "@/components";
 
 import { LedgerSection } from "../../Ledger";
 import styles from "./s.module.css";
@@ -24,7 +24,7 @@ export default function SystemSettings() {
       description={t("cardDesc")}
       actions={
         <Button size="2" disabled={!dirty || update.isPending} loading={update.isPending} onClick={() => update.mutate({ loginNotification }, { onSuccess: () => setEdited(null) })}>
-          <LucideIcon icon={Save} size={14} />
+          <AppIcon icon={Save} size={14} />
           {t("save")}
         </Button>
       }
@@ -34,7 +34,7 @@ export default function SystemSettings() {
           <Flex align="center" gap="3" minWidth="0">
             <Box className={styles.mark}>
               <Flex align="center" justify="center" width="100%" height="100%">
-                <LucideIcon icon={Bell} size={16} />
+                <AppIcon icon={Bell} size={16} />
               </Flex>
             </Box>
             <Flex direction="column" gap="1" minWidth="0">

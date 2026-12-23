@@ -1,4 +1,4 @@
-import { GearIcon } from "nfx-ui/icons";
+import { GearIcon } from "pulsoicon-react";
 import { Button, Grid } from "@radix-ui/themes";
 import { useCurrentProfile } from "nfx-ui/hooks";
 import { useTranslation } from "react-i18next";

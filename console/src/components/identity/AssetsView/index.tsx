@@ -2,11 +2,11 @@ import { useState } from "react";
 import { Box, Button, Container, Flex, Grid, IconButton, Section, Tabs, Text, Tooltip } from "@radix-ui/themes";
 import { systemEventEmitter } from "nfx-ui/events";
 import { useAssetFileURL, useConfirmUpload, useDeleteAsset, useListAssets, usePrepareUpload } from "nfx-ui/hooks";
-import { AnimatedIcon, CameraIcon, TrashIcon, FileDescriptionIcon, UploadIcon } from "nfx-ui/icons";
+import { CameraIcon, FileDescriptionIcon, TrashIcon, UploadIcon } from "pulsoicon-react";
 import type { Asset } from "nfx-ui/types";
 import { useTranslation } from "react-i18next";
 
-import { EmptyState, PageHeader, Surface } from "@/components";
+import { AppIcon, EmptyState, PageHeader, Surface } from "@/components";
 import { PageFrame } from "@/layouts";
 import { minioUploadMessage, putToPresignedUrl, safeArray } from "@/utils";
 
@@ -46,7 +46,7 @@ export default function AssetsView() {
   const upload = (
     <Button asChild size="3" disabled={busy}>
       <label>
-        <AnimatedIcon icon={UploadIcon} size={16} />
+        <AppIcon icon={UploadIcon} size={16} />
         {t("upload")}
         <input
           type="file"
@@ -99,7 +99,7 @@ export default function AssetsView() {
                             </Text>
                             <Tooltip content={t("delete")}>
                               <IconButton size="1" variant="solid" color="red" aria-label={t("delete")} onClick={() => remove(row.id)}>
-                                <AnimatedIcon icon={TrashIcon} size={14} />
+                                <AppIcon icon={TrashIcon} size={14} />
                               </IconButton>
                             </Tooltip>
                           </Flex>
@@ -117,7 +117,7 @@ export default function AssetsView() {
                       <Flex align="center" gap="3" minWidth="0">
                         <Box className={styles.fileMark}>
                           <Flex align="center" justify="center" width="100%" height="100%">
-                            <AnimatedIcon icon={FileDescriptionIcon} size={16} />
+                            <AppIcon icon={FileDescriptionIcon} size={16} />
                           </Flex>
                         </Box>
                         <Text size="2" weight="medium" truncate>

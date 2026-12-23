@@ -1,4 +1,4 @@
-import { Check, RefreshCw, Save } from "lucide-react";
+import { Check, RefreshCw, Save } from "pulsoicon-react";
 import { useState } from "react";
 import { Avatar, Badge, Box, Button, Container, Flex, Grid, Heading, Section, SegmentedControl, Switch, Text, TextField, Theme } from "@radix-ui/themes";
 import { APP_NAME } from "nfx-ui/config";
@@ -19,7 +19,7 @@ import {
 } from "nfx-ui/themes";
 import { useTranslation } from "react-i18next";
 
-import { LucideIcon, Surface } from "@/components";
+import { AppIcon, Surface } from "@/components";
 
 import { LedgerSection } from "../../Ledger";
 import styles from "./s.module.css";
@@ -69,7 +69,7 @@ export default function ThemeSettings() {
         actions={
           <Flex gap="2">
             <Button type="button" variant="outline" color="gray" size="2" onClick={() => setEdits({})} disabled={!dirty || saving}>
-              <LucideIcon icon={RefreshCw} size={14} />
+              <AppIcon icon={RefreshCw} size={14} />
               {t("actions.reset")}
             </Button>
             <Button
@@ -86,7 +86,7 @@ export default function ThemeSettings() {
                 }
               }}
             >
-              <LucideIcon icon={Save} size={14} />
+              <AppIcon icon={Save} size={14} />
               {t("actions.saveTheme")}
             </Button>
           </Flex>
@@ -161,7 +161,7 @@ export default function ThemeSettings() {
                         onClick={() => setField({ accent: c })}
                         className={active ? `${styles.swatch} ${styles.swatchActive}` : styles.swatch}
                       >
-                        {active ? <LucideIcon icon={Check} size={12} /> : null}
+                        {active ? <AppIcon icon={Check} size={12} /> : null}
                       </Button>
                     );
                   })}
@@ -182,7 +182,7 @@ export default function ThemeSettings() {
                         className={active ? `${styles.swatch} ${styles.swatchGray} ${styles.swatchActive}` : `${styles.swatch} ${styles.swatchGray}`}
                         style={c === "auto" || c === "gray" ? undefined : { background: swatchBackground(c), color: swatchInk(c) }}
                       >
-                        {active ? <LucideIcon icon={Check} size={12} /> : null}
+                        {active ? <AppIcon icon={Check} size={12} /> : null}
                       </Button>
                     );
                   })}

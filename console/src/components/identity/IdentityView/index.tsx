@@ -1,4 +1,4 @@
-import { MailFilledIcon, TelephoneIcon, UsersIcon } from "nfx-ui/icons";
+import { MailFilledIcon, TelephoneIcon, UsersIcon } from "pulsoicon-react";
 import type { Profile } from "nfx-ui/types";
 
 import { useState } from "react";

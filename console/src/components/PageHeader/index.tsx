@@ -1,12 +1,13 @@
 import type { ReactNode } from "react";
 
 import { Box, Flex, Heading, Text } from "@radix-ui/themes";
-import { AnimatedIcon, type AnimatedIconComponent } from "nfx-ui/icons";
+import { AppIcon } from "@/components";
+import type { PulsoIcon } from "pulsoicon-react";
 
 import styles from "./s.module.css";
 
 export type PageHeaderProps = {
-  icon: AnimatedIconComponent;
+  icon: PulsoIcon;
   title: string;
   description?: string;
   actions?: ReactNode;
@@ -18,7 +19,7 @@ export default function PageHeader({ icon, title, description, actions }: PageHe
       <Flex align="center" gap="4" minWidth="0">
         <Box className={styles.stamp}>
           <Flex align="center" justify="center" width="100%" height="100%">
-            <AnimatedIcon icon={icon} size={22} />
+            <AppIcon icon={icon} size={22} />
           </Flex>
         </Box>
         <Flex direction="column" gap="1" minWidth="0">

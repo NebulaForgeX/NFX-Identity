@@ -1,4 +1,4 @@
-import { QuestionMark } from "nfx-ui/icons";
+import { QuestionMark } from "pulsoicon-react";
 import { memo } from "react";
 import { Button, Flex } from "@radix-ui/themes";
 import { EmptyState } from "@/components";
